@@ -1,0 +1,26 @@
+flowchart LR
+  BS["Bluesky<br/>Jetstream (WebSocket)"]
+  subgraph DC["Docker Compose · rede interna 'bluesky'"]
+    ING["bluesky-ingestor<br/>Python"]
+    subgraph HDFS["Hadoop HDFS (Data Lake)"]
+      NN["NameNode"]
+      DN["DataNode"]
+    end
+    PG[("PostgreSQL<br/>metadados")]
+    HMS["Hive Metastore"]
+    HS2["HiveServer2<br/>SQL e Parquet"]
+    TR["Trino"]
+    SS["Apache Superset"]
+  end
+  USER(["Aluno / navegador"])
+  BS -->|eventos JSON| ING
+  ING -->|WebHDFS| NN
+  NN --- DN
+  HMS --> PG
+  SS --> PG
+  HS2 --> HMS
+  HS2 -->|lê e grava| NN
+  TR --> HMS
+  TR -->|lê Parquet| NN
+  SS -->|SQL| TR
+  USER -->|localhost:8088| SS

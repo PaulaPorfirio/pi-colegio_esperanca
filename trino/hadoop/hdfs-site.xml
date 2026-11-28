@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- Os DataNodes são alcançados pelo nome (rede interna do Docker) -->
+  <property><name>dfs.client.use.datanode.hostname</name><value>true</value></property>
+</configuration>
