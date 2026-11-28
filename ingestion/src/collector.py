@@ -1,4 +1,4 @@
-"""Coletor de publicações do Bluesky via Jetstream (WebSocket) para o HDFS.
+"""Coletor de publicações do Colegio via Jetstream (WebSocket) para o HDFS.
 
 Fluxo: Jetstream -> parser -> lote em memória -> arquivo JSON Lines no HDFS
 (camada Bronze). O cursor só avança depois que o lote foi gravado, e a
@@ -195,7 +195,7 @@ class Collector:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Coletor Bluesky Jetstream -> HDFS (Bronze)")
+    ap = argparse.ArgumentParser(description="Coletor Colegio Jetstream -> HDFS (Bronze)")
     ap.add_argument("--max-records", type=int, help="encerra após gravar N registros (padrão: MAX_RECORDS)")
     ap.add_argument("--output-file", help="grava em um arquivo local em vez do HDFS (gerar amostras)")
     args = ap.parse_args(argv)

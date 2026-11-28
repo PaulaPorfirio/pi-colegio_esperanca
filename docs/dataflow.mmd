@@ -1,8 +1,8 @@
 flowchart LR
-  A["Bluesky<br/>Jetstream"] -->|WebSocket| B["Coletor Python<br/>filtra, extrai, deduplica"]
-  B -->|JSON Lines por data| C[("BRONZE<br/>/data/bronze/bluesky/posts<br/>dt=AAAA-MM-DD")]
-  C -->|"Hive: valida, pseudonimiza,<br/>deduplica, Parquet"| D[("SILVER<br/>/data/silver/bluesky/posts")]
-  D -->|"Hive: agregações"| E[("GOLD<br/>/data/gold/bluesky/metrics")]
+  A["Colegio<br/>Jetstream"] -->|WebSocket| B["Coletor Python<br/>filtra, extrai, deduplica"]
+  B -->|JSON Lines por data| C[("BRONZE<br/>/data/bronze/colegio/posts<br/>dt=AAAA-MM-DD")]
+  C -->|"Hive: valida, pseudonimiza,<br/>deduplica, Parquet"| D[("SILVER<br/>/data/silver/colegio/posts")]
+  D -->|"Hive: agregações"| E[("GOLD<br/>/data/gold/colegio/metrics")]
   E -->|Trino| F["Superset<br/>dashboard"]
   M["Hive Metastore<br/>(PostgreSQL)"] -.metadados.- C
   M -.metadados.- D

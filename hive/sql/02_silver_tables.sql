@@ -2,7 +2,7 @@
 -- 02 - Camada SILVER: dados tratados, sem duplicidades, em Parquet.
 -- O DID do autor NÃO é mantido: apenas um identificador pseudonimizado.
 -- ==========================================================================
-USE bluesky;
+USE colegio;
 
 CREATE EXTERNAL TABLE IF NOT EXISTS silver_posts (
   uri               STRING    COMMENT 'URI AT Protocol da publicação (chave natural)',
@@ -18,5 +18,5 @@ CREATE EXTERNAL TABLE IF NOT EXISTS silver_posts (
 COMMENT 'Silver: publicações validadas e deduplicadas'
 PARTITIONED BY (dt STRING COMMENT 'Data da coleta (AAAA-MM-DD, UTC)')
 STORED AS PARQUET
-LOCATION '/data/silver/bluesky/posts'
+LOCATION '/data/silver/colegio/posts'
 TBLPROPERTIES ('parquet.compression' = 'SNAPPY');

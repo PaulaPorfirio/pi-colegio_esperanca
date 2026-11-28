@@ -1,6 +1,6 @@
-# Bluesky Analytics - Bluesky -> Python -> HDFS -> Hive -> Trino -> Superset
+# Colegio Analytics - Colegio -> Python -> HDFS -> Hive -> Trino -> Superset
 # Versões fixadas (compatibilidade testada em projeto; veja README, seção "Versões").
-name: bluesky-analytics
+name: colegio
 
 x-hadoop-env: &hadoop-env
   CORE-SITE.XML_fs.defaultFS: hdfs://namenode:8020
@@ -19,7 +19,7 @@ services:
   # ----------------------------------------------------------- PostgreSQL
   postgres:
     image: postgres:15.6-alpine
-    container_name: bluesky-postgres
+    container_name: colegio-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -32,12 +32,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-    networks: [bluesky]
+    networks: [colegio]
 
   # ----------------------------------------------------------- HDFS
   namenode:
     build: ./hadoop
-    image: bluesky-analytics/hadoop:3.3.6
+    image: colegio/hadoop:3.3.6
     container_name: namenode
     hostname: namenode
     # formata o NameNode apenas na primeira execução (volume ainda sem VERSION)
@@ -58,11 +58,11 @@ services:
       timeout: 20s
       retries: 20
       start_period: 40s
-    networks: [bluesky]
+    networks: [colegio]
 
   datanode:
     build: ./hadoop
-    image: bluesky-analytics/hadoop:3.3.6
+    image: colegio/hadoop:3.3.6
     container_name: datanode
     hostname: datanode
     command: ["hdfs", "datanode"]
@@ -79,12 +79,12 @@ services:
       timeout: 30s
       retries: 20
       start_period: 40s
-    networks: [bluesky]
+    networks: [colegio]
 
   # ----------------------------------------------------------- Hive
   hive-metastore:
     build: ./hive
-    image: bluesky-analytics/hive:3.1.3
+    image: colegio/hive:3.1.3
     container_name: hive-metastore
     hostname: hive-metastore
     entrypoint: ["/bin/bash", "/opt/scripts/start-metastore.sh"]
@@ -106,11 +106,11 @@ services:
       timeout: 5s
       retries: 20
       start_period: 60s
-    networks: [bluesky]
+    networks: [colegio]
 
   hiveserver2:
     build: ./hive
-    image: bluesky-analytics/hive:3.1.3
+    image: colegio/hive:3.1.3
     container_name: hiveserver2
     hostname: hiveserver2
     entrypoint: ["/bin/bash", "/opt/scripts/start-hiveserver2.sh"]
@@ -130,7 +130,7 @@ services:
       timeout: 5s
       retries: 20
       start_period: 90s
-    networks: [bluesky]
+    networks: [colegio]
 
   # ----------------------------------------------------------- Trino
   trino:
@@ -151,12 +151,12 @@ services:
       timeout: 10s
       retries: 20
       start_period: 40s
-    networks: [bluesky]
+    networks: [colegio]
 
   # ----------------------------------------------------------- Superset
   superset:
     build: ./superset
-    image: bluesky-analytics/superset:3.1.0
+    image: colegio/superset:3.1.0
     container_name: superset
     hostname: superset
     command: ["/bin/bash", "/app/docker-init/init.sh"]
@@ -185,13 +185,13 @@ services:
       timeout: 10s
       retries: 20
       start_period: 120s
-    networks: [bluesky]
+    networks: [colegio]
 
   # ----------------------------------------------------------- Ingestão
-  bluesky-ingestor:
+  colegio-ingestor:
     build: ./ingestion
-    image: bluesky-analytics/ingestor:1.0
-    container_name: bluesky-ingestor
+    image: colegio/ingestor:1.0
+    container_name: colegio-ingestor
     env_file: .env
     volumes:
       - ingestor_state:/state
@@ -206,13 +206,13 @@ services:
       retries: 3
       start_period: 60s
     restart: unless-stopped
-    networks: [bluesky]
+    networks: [colegio]
 
 networks:
-  bluesky:
+  colegio:
     # Nome fixo e SEM sublinhado: o Java rejeita "_" em nomes de host
-    # (ex.: hive-metastore.bluesky-analytics_bluesky) e o HiveServer2 não conecta ao Metastore.
-    name: bluesky-net
+    # (ex.: hive-metastore.colegio_colegio) e o HiveServer2 não conecta ao Metastore.
+    name: colegio-net
     driver: bridge
 
 volumes:

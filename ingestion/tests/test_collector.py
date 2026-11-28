@@ -133,7 +133,7 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(s.add_if_new("a"))   # "a" saiu do cache LRU
 
     def test_config_from_env(self):
-        c = Config.from_env({"BLUESKY_LANGS": "PT, en", "BATCH_MAX_RECORDS": "10", "KEEP_RAW_EVENT": "false"})
+        c = Config.from_env({"COLEGIO_LANGS": "PT, en", "BATCH_MAX_RECORDS": "10", "KEEP_RAW_EVENT": "false"})
         self.assertEqual(c.langs, ["pt", "en"])
         self.assertEqual(c.batch_max_records, 10)
         self.assertFalse(c.keep_raw_event)

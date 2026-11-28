@@ -1,4 +1,4 @@
-"""Interpretação dos eventos do Jetstream (Bluesky).
+"""Interpretação dos eventos do Jetstream (Colegio).
 
 Cada mensagem do Jetstream é um JSON. Para publicações novas o formato é:
 

@@ -52,9 +52,9 @@ class HdfsWriterTests(unittest.TestCase):
         self.server.server_close()
 
     def test_write_batch(self):
-        path = self.writer.write_batch("/data/bronze/bluesky/posts", "2026-11-17", ['{"a":1}', '{"a":2}'])
-        self.assertIn("/data/bronze/bluesky/posts/dt=2026-11-17", FakeWebHdfs.dirs)
-        self.assertTrue(path.startswith("/data/bronze/bluesky/posts/dt=2026-11-17/part-"))
+        path = self.writer.write_batch("/data/bronze/colegio/posts", "2026-11-17", ['{"a":1}', '{"a":2}'])
+        self.assertIn("/data/bronze/colegio/posts/dt=2026-11-17", FakeWebHdfs.dirs)
+        self.assertTrue(path.startswith("/data/bronze/colegio/posts/dt=2026-11-17/part-"))
         self.assertEqual(FakeWebHdfs.files[path], b'{"a":1}\n{"a":2}\n')
         self.assertEqual([json.loads(x) for x in FakeWebHdfs.files[path].decode().splitlines()], [{"a": 1}, {"a": 2}])
 

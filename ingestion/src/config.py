@@ -19,7 +19,7 @@ class Config:
     rewind_seconds: int = 5                           # janela reprocessada ao retomar
     webhdfs_url: str = "http://namenode:9870"
     hdfs_user: str = "hadoop"
-    bronze_dir: str = "/data/bronze/bluesky/posts"
+    bronze_dir: str = "/data/bronze/colegio/posts"
     batch_max_records: int = 500
     batch_max_seconds: int = 30
     max_records: int = 0                              # 0 = sem limite
@@ -33,10 +33,10 @@ class Config:
         e = os.environ if env is None else env
         d = cls()
         return cls(
-            jetstream_url=e.get("BLUESKY_JETSTREAM_URL", d.jetstream_url),
-            collection=e.get("BLUESKY_COLLECTION", d.collection),
-            langs=_list(e.get("BLUESKY_LANGS", "")),
-            rewind_seconds=int(e.get("BLUESKY_REWIND_SECONDS", d.rewind_seconds)),
+            jetstream_url=e.get("COLEGIO_JETSTREAM_URL", d.jetstream_url),
+            collection=e.get("COLEGIO_COLLECTION", d.collection),
+            langs=_list(e.get("COLEGIO_LANGS", "")),
+            rewind_seconds=int(e.get("COLEGIO_REWIND_SECONDS", d.rewind_seconds)),
             webhdfs_url=e.get("HDFS_WEBHDFS_URL", d.webhdfs_url).rstrip("/"),
             hdfs_user=e.get("HDFS_USER", d.hdfs_user),
             bronze_dir=e.get("HDFS_BRONZE_DIR", d.bronze_dir).rstrip("/"),

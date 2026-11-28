@@ -15,5 +15,5 @@ Interfaces (somente neste computador):
   HiveServer2    http://localhost:10002
   Trino          http://localhost:8080
   Superset       http://localhost:8088   (usuário/senha do .env)
-Acompanhar a coleta: docker compose logs -f bluesky-ingestor
+Acompanhar a coleta: docker compose logs -f colegio-ingestor
 MSG

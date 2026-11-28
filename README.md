@@ -1,9 +1,9 @@
-# Bluesky Analytics — Pipeline de Big Data com Hadoop, Hive, Trino e Apache Superset
+# Colegio Analytics — Pipeline de Big Data com Hadoop, Hive, Trino e Apache Superset
 
 Projeto integrador V-B (Big Data e Inteligência Artificial) que captura publicações **reais** da rede social
-Bluesky e percorre um pipeline completo de ingestão, armazenamento, processamento e visualização:
+Colegio e percorre um pipeline completo de ingestão, armazenamento, processamento e visualização:
 
-**Bluesky → Python → HDFS → Hive → Trino → Superset**
+**Colegio → Python → HDFS → Hive → Trino → Superset**
 
 Toda a infraestrutura roda com **Docker Compose**; o projeto é reproduzível a partir de um único
 repositório Git. O ambiente tem finalidade didática (sem alta disponibilidade, sem autenticação nos serviços de dados).
@@ -11,7 +11,7 @@ repositório Git. O ambiente tem finalidade didática (sem alta disponibilidade,
 > **Status de validação desta entrega.** Foram executados e passaram: os testes unitários do coletor
 > (`ingestion/tests`), a validação de sintaxe do `docker-compose.yml` e dos scripts shell, e a geração dos
 > dados de demonstração. **A pilha completa (imagens Docker, Hive, Trino, Superset) NÃO foi executada**
-> no ambiente em que o código foi escrito (sem acesso ao Docker Hub nem ao Bluesky). Veja
+> no ambiente em que o código foi escrito (sem acesso ao Docker Hub nem ao Colegio). Veja
 > [Limitações conhecidas](#limitações-conhecidas) e rode `./scripts/integration_test.sh --demo` para
 > validar no seu computador.
 
@@ -26,16 +26,16 @@ repositório Git. O ambiente tem finalidade didática (sem alta disponibilidade,
 
 ## 1. Objetivo
 
-Demonstrar a integração de tecnologias de Big Data em um fluxo real: capturar publicações do Bluesky
+Demonstrar a integração de tecnologias de Big Data em um fluxo real: capturar publicações do Colegio
 em tempo real, guardá-las em um Data Lake (HDFS) organizado em camadas (Bronze, Silver e Gold),
 processá-las com SQL no Hive, expô-las ao Trino e construir o dashboard
-**Bluesky Analytics — Monitoramento de Publicações** no Apache Superset.
+**Colegio Analytics — Monitoramento de Publicações** no Apache Superset.
 
 ## 2. Arquitetura da solução
 
 ![Arquitetura](docs/architecture.png)
 
-Os serviços se comunicam pela rede Docker interna `bluesky`. Somente as interfaces web/SQL são publicadas
+Os serviços se comunicam pela rede Docker interna `colegio`. Somente as interfaces web/SQL são publicadas
 em `127.0.0.1` (acessíveis apenas no seu computador).
 
 ### Fluxo de dados
@@ -48,8 +48,8 @@ em `127.0.0.1` (acessíveis apenas no seu computador).
 
 | Componente | Tecnologia | Responsabilidade | Serviço no Compose |
 |---|---|---|---|
-| Fonte de dados | Bluesky / Jetstream | Fornecimento de publicações | (externo) |
-| Ingestão | Python 3.12 | Captura e tratamento inicial | `bluesky-ingestor` |
+| Fonte de dados | Colegio / Jetstream | Fornecimento de publicações | (externo) |
+| Ingestão | Python 3.12 | Captura e tratamento inicial | `colegio-ingestor` |
 | Comunicação | WebSocket | Recebimento de eventos | (no coletor) |
 | Armazenamento | Hadoop HDFS | Data Lake em camadas | `namenode`, `datanode` |
 | Processamento | Apache Hive | Transformações e consultas SQL | `hive-metastore`, `hiveserver2` |
@@ -67,7 +67,7 @@ servidor de banco só para o Hive Metastore.
 - Docker Engine 24+ com **Docker Compose v2** (`docker compose version`).
 - **8 GB de RAM livres para o Docker** (recomendado; HiveServer2, Trino e Superset são pesados) e ~10 GB de disco.
 - Acesso à internet: baixar imagens, pacotes Python, o driver JDBC do PostgreSQL (Maven Central) e conectar
-  ao Jetstream (`wss://jetstream2.us-east.bsky.network`). Sem o Bluesky, use a [base de demonstração](#12-dados-de-demonstração).
+  ao Jetstream (`wss://jetstream2.us-east.bsky.network`). Sem o Colegio, use a [base de demonstração](#12-dados-de-demonstração).
 - Portas livres em `127.0.0.1`: 9870, 10000, 10002, 8080 e 8088.
 - Bash para os scripts (Linux, macOS ou WSL2 no Windows). Não é necessário instalar Java, Hadoop ou Python no computador.
 
@@ -75,7 +75,7 @@ servidor de banco só para o Hive Metastore.
 
 ```bash
 git clone <repositorio>
-cd bluesky-analytics
+cd colegio
 cp .env.example .env
 ```
 
@@ -87,11 +87,11 @@ Principais parâmetros do coletor (todos no `.env`):
 
 | Variável | Padrão | Significado |
 |---|---|---|
-| `BLUESKY_LANGS` | `pt` | Idiomas aceitos (vazio = todos). Sem filtro o volume é muito alto |
-| `BLUESKY_COLLECTION` | `app.bsky.feed.post` | Coleção do Jetstream |
+| `COLEGIO_LANGS` | `pt` | Idiomas aceitos (vazio = todos). Sem filtro o volume é muito alto |
+| `COLEGIO_COLLECTION` | `app.bsky.feed.post` | Coleção do Jetstream |
 | `BATCH_MAX_RECORDS` / `BATCH_MAX_SECONDS` | `500` / `30` | Tamanho/tempo dos lotes gravados no HDFS |
 | `MAX_RECORDS` | `0` | Para o coletor após N registros (0 = contínuo) |
-| `BLUESKY_REWIND_SECONDS` | `5` | Janela de segurança ao retomar pelo cursor |
+| `COLEGIO_REWIND_SECONDS` | `5` | Janela de segurança ao retomar pelo cursor |
 | `KEEP_RAW_EVENT` | `true` | Guarda o evento original do Jetstream na Bronze |
 
 ## 6. Execução com Docker Compose
@@ -104,7 +104,7 @@ docker compose up -d --build        # ou: ./scripts/start.sh
 docker compose ps
 
 # Acompanhar a ingestão
-docker compose logs -f bluesky-ingestor
+docker compose logs -f colegio-ingestor
 
 # Preparar HDFS e tabelas Hive (idempotente)
 ./scripts/initialize.sh
@@ -128,7 +128,7 @@ O coletor (`ingestion/src/collector.py`) conecta ao **Jetstream** por WebSocket 
 - interpreta cada evento JSON (`parser.py`) e mantém apenas **criações de publicações**;
 - extrai URI, DID do autor, texto, data de criação, idioma, hashtags (facets `#tag` e campo `tags`), tipo de evento
   e a data/hora da coleta;
-- descarta duplicatas em tempo real (cache LRU de URIs) e filtra idiomas (`BLUESKY_LANGS`);
+- descarta duplicatas em tempo real (cache LRU de URIs) e filtra idiomas (`COLEGIO_LANGS`);
 - agrupa em lotes e grava no HDFS via **WebHDFS** (`hdfs_writer.py`), um arquivo novo por lote;
 - **reconecta automaticamente** (espera exponencial) e **retoma pelo cursor**: o `time_us` do último lote gravado é
   salvo em `/state/cursor.json` (volume persistente). Na retomada, volta alguns segundos para não perder eventos;
@@ -144,16 +144,16 @@ pequenos (*small files problem*). Em produção usaríamos lotes maiores e compa
 
 | Camada | Caminho | Conteúdo |
 |---|---|---|
-| Bronze | `/data/bronze/bluesky/posts/dt=AAAA-MM-DD/` | Eventos em JSON Lines + metadados de coleta, particionados pela **data da coleta (UTC)** |
-| Silver | `/data/silver/bluesky/posts/dt=AAAA-MM-DD/` | Dados validados, deduplicados e **pseudonimizados**, em Parquet |
-| Gold | `/data/gold/bluesky/metrics/<tabela>/` | Tabelas agregadas em Parquet para o dashboard |
+| Bronze | `/data/bronze/colegio/posts/dt=AAAA-MM-DD/` | Eventos em JSON Lines + metadados de coleta, particionados pela **data da coleta (UTC)** |
+| Silver | `/data/silver/colegio/posts/dt=AAAA-MM-DD/` | Dados validados, deduplicados e **pseudonimizados**, em Parquet |
+| Gold | `/data/gold/colegio/metrics/<tabela>/` | Tabelas agregadas em Parquet para o dashboard |
 
 Cada linha da Bronze tem os campos `uri, did, rkey, texto, criado_em, idioma, idiomas, hashtags, tipo_evento,
 time_us, coletado_em, origem` e `evento_original` (o JSON recebido do Jetstream).
 
 ### 7.3 Processamento (Hive)
 
-Scripts versionados em `hive/sql/`: `01` cria o banco `bluesky` e a tabela externa da Bronze; `02` cria a Silver;
+Scripts versionados em `hive/sql/`: `01` cria o banco `colegio` e a tabela externa da Bronze; `02` cria a Silver;
 `03` transforma Bronze → Silver; `04` cria e popula a Gold. No Silver:
 
 - registros **inválidos** são removidos (sem URI/autor/texto, data ausente, anterior a 2023 ou no futuro);
@@ -190,7 +190,7 @@ docker compose exec hiveserver2 /opt/hive/bin/beeline -u jdbc:hive2://localhost:
   --hivevar salt="$PSEUDONYM_SALT" -f /opt/sql/03_transformations.sql
 ```
 
-Consulta interativa: `docker compose exec -it hiveserver2 /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/bluesky -n hive`.
+Consulta interativa: `docker compose exec -it hiveserver2 /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/colegio -n hive`.
 Os scripts são idempotentes (`IF NOT EXISTS`, `INSERT OVERWRITE`). **Mudar o `PSEUDONYM_SALT` muda todos os pseudônimos**;
 mantenha o mesmo valor entre execuções.
 
@@ -201,8 +201,8 @@ Configuração em `trino/catalog/hive.properties` (catálogo `hive`) e `trino/ha
 
 ```bash
 docker compose exec trino trino --execute "SHOW SCHEMAS FROM hive"
-docker compose exec trino trino --execute "SELECT * FROM hive.bluesky.summary_metrics"
-docker compose exec trino trino --execute "SELECT hashtag, total_usos FROM hive.bluesky.top_hashtags WHERE origem='real' ORDER BY posicao LIMIT 10"
+docker compose exec trino trino --execute "SELECT * FROM hive.colegio.summary_metrics"
+docker compose exec trino trino --execute "SELECT hashtag, total_usos FROM hive.colegio.top_hashtags WHERE origem='real' ORDER BY posicao LIMIT 10"
 ```
 
 As tabelas Gold devem existir (rode `process_data.sh` antes). O Trino é somente leitura; quem escreve é o Hive.
@@ -220,7 +220,7 @@ O banco de metadados do Superset é o PostgreSQL (volume persistente).
 
 Passo a passo completo em [`docs/superset_dashboard.md`](docs/superset_dashboard.md): registro dos datasets,
 sete gráficos (total de publicações, autores distintos, evolução temporal, idiomas, hashtags, horários e ranking
-de autores), filtro por `origem` e criação do dashboard **Bluesky Analytics — Monitoramento de Publicações**.
+de autores), filtro por `origem` e criação do dashboard **Colegio Analytics — Monitoramento de Publicações**.
 Todos os indicadores vêm das tabelas Gold geradas pelo pipeline; o dashboard não contém números digitados.
 Depois de montar, exporte-o (*Dashboards → Export*) e versione o `.zip` em `superset/` para que outros o importem.
 
@@ -228,7 +228,7 @@ Depois de montar, exporte-o (*Dashboards → Export*) e versione o `.zip` em `su
 
 `data/sample/` contém uma base **sintética** (457 registros em 7 dias, `origem = "demonstracao"`), gerada por
 `scripts/generate_demo_data.py`. **Não são publicações reais.** Ela permite executar o Hive e visualizar o dashboard
-quando o Bluesky está indisponível:
+quando o Colegio está indisponível:
 
 ```bash
 ./scripts/load_demo.sh && ./scripts/process_data.sh
@@ -241,7 +241,7 @@ filtre por `origem = 'real'` (padrão do dashboard) ou `'demonstracao'`.
 Para gerar uma amostra **real** (por exemplo, para a turma usar offline), capture N publicações:
 
 ```bash
-docker compose run --rm -v "$PWD/data/real_sample:/out" bluesky-ingestor \
+docker compose run --rm -v "$PWD/data/real_sample:/out" colegio-ingestor \
   python -m src.collector --max-records 500 --output-file /out/posts_real.jsonl
 ```
 
@@ -252,7 +252,7 @@ Atenção (LGPD): publicações reais contêm texto e identificadores de pessoas
 
 ```bash
 ./scripts/integration_test.sh          # exige dados reais já capturados pelo coletor
-./scripts/integration_test.sh --demo   # usa a base de demonstração (sem Bluesky)
+./scripts/integration_test.sh --demo   # usa a base de demonstração (sem Colegio)
 ```
 
 O teste confere: serviços saudáveis → arquivos na Bronze (modo real) → processamento → Silver com registros →
@@ -269,13 +269,13 @@ Testes unitários do coletor (não precisam de Docker): `cd ingestion && python3
 | Containers reiniciando / `Killed` | Pouca memória no Docker. Aumente para 8 GB (Docker Desktop → Resources) |
 | Primeira subida muito lenta | Download de imagens e build; HiveServer2 leva 1–2 min. Acompanhe com `docker compose ps` |
 | Apple Silicon (M1/M2/M3) lento ou com erro de plataforma | Algumas imagens podem rodar emuladas (amd64). Teste `DOCKER_DEFAULT_PLATFORM=linux/amd64` |
-| Ingestor sem gravar nada | Veja `docker compose logs bluesky-ingestor`. Sem internet/WebSocket liberado não há dados reais: use a demonstração. Com `BLUESKY_LANGS` raro, os lotes saem pelo tempo (`BATCH_MAX_SECONDS`) |
+| Ingestor sem gravar nada | Veja `docker compose logs colegio-ingestor`. Sem internet/WebSocket liberado não há dados reais: use a demonstração. Com `COLEGIO_LANGS` raro, os lotes saem pelo tempo (`BATCH_MAX_SECONDS`) |
 | `could not connect to server` / metastore não sobe com "database metastore does not exist" | O volume do PostgreSQL foi criado antes do script `postgres/init`. Crie o banco: `docker compose exec postgres createdb -U $POSTGRES_USER metastore` e reinicie o metastore |
 | `SafeModeException` no ingestor | O NameNode ainda está iniciando; o coletor tenta de novo sozinho |
 | `process_data.sh` falha no Hive com erro de memória | Aumente a memória do Docker ou processe menos dados; veja `docker compose logs hiveserver2` |
 | Tabela Gold vazia / sem partições na Bronze | Rode `./scripts/initialize.sh` e `./scripts/process_data.sh` (o MSCK registra as pastas novas) |
-| Trino: `Table not found` | A Gold ainda não foi criada: rode `process_data.sh`. Confira `SHOW TABLES FROM hive.bluesky` |
-| Trino não alcança o DataNode | O cliente usa o nome do DataNode (`dfs.client.use.datanode.hostname`); garanta que ambos estejam na rede `bluesky` |
+| Trino: `Table not found` | A Gold ainda não foi criada: rode `process_data.sh`. Confira `SHOW TABLES FROM hive.colegio` |
+| Trino não alcança o DataNode | O cliente usa o nome do DataNode (`dfs.client.use.datanode.hostname`); garanta que ambos estejam na rede `colegio` |
 | Superset sem a conexão do Trino | Crie manualmente (seção 10) ou veja `docker compose logs superset` |
 | Porta em uso | Altere o mapeamento em `docker-compose.yml` (ex.: `"127.0.0.1:8089:8088"`) |
 | Começar do zero | `./scripts/stop.sh --purge` (apaga HDFS, PostgreSQL e cursor) |
@@ -312,7 +312,7 @@ suporte HDFS "legado" (`hive.config.resources`); versões muito recentes exigem 
 ## Estrutura do repositório
 
 ```
-bluesky-analytics/
+colegio/
 ├── docker-compose.yml
 ├── .env.example
 ├── README.md

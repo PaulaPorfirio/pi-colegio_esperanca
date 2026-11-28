@@ -1,12 +1,12 @@
 # Construindo o dashboard no Apache Superset
 
-Dashboard: **Bluesky Analytics — Monitoramento de Publicações**. Pré-requisitos: serviços saudáveis,
+Dashboard: **Colegio Analytics — Monitoramento de Publicações**. Pré-requisitos: serviços saudáveis,
 `./scripts/initialize.sh` e `./scripts/process_data.sh` executados (as tabelas Gold precisam existir) e acesso a
 `http://localhost:8088`. Os nomes de menus podem variar levemente entre versões do Superset.
 
 ## 1. Registrar os datasets
 
-*Datasets → + Dataset*. Em todos: **Database** = `Trino (Hive)`, **Schema** = `bluesky`. Crie um dataset para cada tabela:
+*Datasets → + Dataset*. Em todos: **Database** = `Trino (Hive)`, **Schema** = `colegio`. Crie um dataset para cada tabela:
 
 `summary_metrics` · `posts_by_day` · `posts_by_hour` · `posts_by_language` · `top_hashtags` · `top_authors`
 
@@ -31,7 +31,7 @@ adicione o filtro `origem = real` (ou `demonstracao`).
 | 7 | Ranking de autores por frequência | `top_authors` | Table | Modo *Raw records*; colunas `posicao`, `autor_pseudonimo`, `total_posts`; ordenar por `posicao`; Row limit: 20 |
 
 Salve cada gráfico (*Save*) já adicionando-o ao dashboard (campo *Add to dashboard*), criando o dashboard no primeiro:
-**Bluesky Analytics — Monitoramento de Publicações**.
+**Colegio Analytics — Monitoramento de Publicações**.
 
 Observações:
 - `hora` e `dia` estão em **UTC** (data de criação informada pelo cliente da publicação).
@@ -55,6 +55,6 @@ guarde o `.zip` em `superset/` no repositório. Para importar em outro ambiente:
 No *SQL Lab* (database `Trino (Hive)`), compare o gráfico com a fonte:
 
 ```sql
-SELECT * FROM bluesky.summary_metrics;
-SELECT dia, total_posts FROM bluesky.posts_by_day WHERE origem = 'real' ORDER BY dia;
+SELECT * FROM colegio.summary_metrics;
+SELECT dia, total_posts FROM colegio.posts_by_day WHERE origem = 'real' ORDER BY dia;
 ```

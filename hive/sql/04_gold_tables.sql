@@ -3,33 +3,33 @@
 -- Todas trazem a coluna `origem` (real | demonstracao): os dashboards devem
 -- filtrar por ela para não misturar dados reais com dados de demonstração.
 -- ==========================================================================
-USE bluesky;
+USE colegio;
 
 -- ---------- Estrutura ----------
 CREATE EXTERNAL TABLE IF NOT EXISTS summary_metrics (
   origem STRING, total_posts BIGINT, autores_distintos BIGINT,
   primeira_publicacao STRING, ultima_publicacao STRING, atualizado_em STRING
-) STORED AS PARQUET LOCATION '/data/gold/bluesky/metrics/summary_metrics';
+) STORED AS PARQUET LOCATION '/data/gold/colegio/metrics/summary_metrics';
 
 CREATE EXTERNAL TABLE IF NOT EXISTS posts_by_day (
   origem STRING, dia DATE, total_posts BIGINT
-) STORED AS PARQUET LOCATION '/data/gold/bluesky/metrics/posts_by_day';
+) STORED AS PARQUET LOCATION '/data/gold/colegio/metrics/posts_by_day';
 
 CREATE EXTERNAL TABLE IF NOT EXISTS posts_by_hour (
   origem STRING, hora INT, total_posts BIGINT
-) STORED AS PARQUET LOCATION '/data/gold/bluesky/metrics/posts_by_hour';
+) STORED AS PARQUET LOCATION '/data/gold/colegio/metrics/posts_by_hour';
 
 CREATE EXTERNAL TABLE IF NOT EXISTS posts_by_language (
   origem STRING, idioma STRING, total_posts BIGINT, percentual DOUBLE
-) STORED AS PARQUET LOCATION '/data/gold/bluesky/metrics/posts_by_language';
+) STORED AS PARQUET LOCATION '/data/gold/colegio/metrics/posts_by_language';
 
 CREATE EXTERNAL TABLE IF NOT EXISTS top_hashtags (
   origem STRING, hashtag STRING, total_usos BIGINT, posicao INT
-) STORED AS PARQUET LOCATION '/data/gold/bluesky/metrics/top_hashtags';
+) STORED AS PARQUET LOCATION '/data/gold/colegio/metrics/top_hashtags';
 
 CREATE EXTERNAL TABLE IF NOT EXISTS top_authors (
   origem STRING, autor_pseudonimo STRING, total_posts BIGINT, posicao INT
-) STORED AS PARQUET LOCATION '/data/gold/bluesky/metrics/top_authors';
+) STORED AS PARQUET LOCATION '/data/gold/colegio/metrics/top_authors';
 
 -- ---------- Carga (reexecutável) ----------
 INSERT OVERWRITE TABLE summary_metrics

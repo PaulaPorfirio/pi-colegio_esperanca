@@ -8,9 +8,9 @@ wait_healthy hiveserver2 120
 
 log "Criando a estrutura de pastas no HDFS (medalhão)..."
 for layer in bronze silver gold; do
-  hdfs_cmd -mkdir -p "/data/${layer}/bluesky"
+  hdfs_cmd -mkdir -p "/data/${layer}/colegio"
 done
-hdfs_cmd -mkdir -p /data/bronze/bluesky/posts /data/silver/bluesky/posts /data/gold/bluesky/metrics
+hdfs_cmd -mkdir -p /data/bronze/colegio/posts /data/silver/colegio/posts /data/gold/colegio/metrics
 hdfs_cmd -mkdir -p /user/hive/warehouse /tmp/hive
 hdfs_cmd -chmod -R 777 /tmp /user/hive/warehouse /data
 
@@ -19,4 +19,4 @@ hive_file 01_bronze_tables.sql
 hive_file 02_silver_tables.sql
 
 log "Estrutura pronta. Estado atual do HDFS:"
-hdfs_cmd -ls /data/bronze/bluesky/posts || true
+hdfs_cmd -ls /data/bronze/colegio/posts || true

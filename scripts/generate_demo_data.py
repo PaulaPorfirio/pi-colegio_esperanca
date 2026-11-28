@@ -3,7 +3,7 @@
 
 Os registros têm o mesmo formato da camada Bronze, mas `origem` = "demonstracao",
 DIDs com prefixo "did:plc:demo" e textos marcados com "[DEMONSTRAÇÃO]". NÃO são
-publicações reais do Bluesky. Alguns registros são inválidos ou duplicados de
+publicações reais do Colegio. Alguns registros são inválidos ou duplicados de
 propósito, para que a limpeza do Silver tenha o que fazer.
 
 Uso: python3 scripts/generate_demo_data.py
@@ -17,7 +17,7 @@ random.seed(42)
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "sample")
 DAYS = [datetime(2025, 1, 13, tzinfo=timezone.utc) + timedelta(days=i) for i in range(7)]
 LANGS = ["pt"] * 6 + ["en"] * 3 + ["es", "ja"]
-TAGS = ["bigdata", "python", "hadoop", "hive", "dados", "ia", "bluesky", "educacao", "tecnologia", "musica", "futebol", "cinema"]
+TAGS = ["bigdata", "python", "hadoop", "hive", "dados", "ia", "colegio", "educacao", "tecnologia", "musica", "futebol", "cinema"]
 HOUR_WEIGHTS = [1, 1, 1, 1, 1, 2, 3, 5, 6, 6, 6, 7, 7, 6, 6, 6, 7, 8, 9, 10, 9, 7, 4, 2]
 AUTHORS = [f"did:plc:demo{n:04d}" for n in range(60)]
 AUTHOR_WEIGHTS = [max(1, 30 - n) for n in range(60)]

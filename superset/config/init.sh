@@ -6,7 +6,7 @@ set -e
 superset db upgrade
 
 superset fab create-admin \
-  --username "${SUPERSET_ADMIN_USER}" --firstname Admin --lastname Bluesky \
+  --username "${SUPERSET_ADMIN_USER}" --firstname Admin --lastname Colegio \
   --email "${SUPERSET_ADMIN_EMAIL}" --password "${SUPERSET_ADMIN_PASSWORD}" || echo "[superset] Administrador já existe."
 
 superset init

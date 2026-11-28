@@ -6,7 +6,7 @@
 -- Parâmetro: --hivevar salt=<PSEUDONYM_SALT>
 -- Reprocessa todo o Bronze a cada execução (idempotente; adequado ao volume didático).
 -- ==========================================================================
-USE bluesky;
+USE colegio;
 
 SET hive.exec.dynamic.partition=true;
 SET hive.exec.dynamic.partition.mode=nonstrict;
@@ -39,7 +39,7 @@ FROM (
       dt
     FROM bronze_posts
   ) v
-  -- Registros inválidos: sem URI/autor/texto, data ausente, anterior ao Bluesky (2023) ou no futuro
+  -- Registros inválidos: sem URI/autor/texto, data ausente, anterior ao Colegio (2023) ou no futuro
   WHERE v.uri IS NOT NULL
     AND v.autor_pseudonimo IS NOT NULL
     AND v.texto IS NOT NULL AND length(trim(v.texto)) > 0
